@@ -1,0 +1,32 @@
+{
+  "schema": "apparatus-route-diagram/1.0",
+  "figure_id": "figure03",
+  "figure_kind": "technical_route",
+  "title": "Five-stage sample-to-analysis route (synthetic fixture)",
+  "title_evidence": {"quote": "Draw a technical route with five stages in this order", "locator": "§Work order", "source": "source.md"},
+  "entities": [
+    {"id": "stage_collect", "role": "stage", "label": "Sample collection", "evidence": {"quote": "Sample collection: obtain the primary tissue sample.", "locator": "§Stage definitions, 1", "source": "source.md"}},
+    {"id": "stage_isolate", "role": "stage", "label": "Cell isolation", "evidence": {"quote": "Cell isolation: separate the target cell population from the sample.", "locator": "§Stage definitions, 2", "source": "source.md"}},
+    {"id": "stage_treat", "role": "stage", "label": "Treatment", "evidence": {"quote": "Treatment: apply the stated treatment condition to the isolated cells.", "locator": "§Stage definitions, 3", "source": "source.md"}},
+    {"id": "stage_lyse", "role": "stage", "label": "Lysis and sequencing", "evidence": {"quote": "Lysis and sequencing: lyse the treated cells and prepare sequencing libraries.", "locator": "§Stage definitions, 4", "source": "source.md"}},
+    {"id": "stage_analyze", "role": "stage", "label": "Data analysis", "evidence": {"quote": "Data analysis: process the sequencing reads and report the comparison.", "locator": "§Stage definitions, 5", "source": "source.md"}}
+  ],
+  "relations": [
+    {"id": "flow1", "from": "stage_collect", "to": "stage_isolate", "kind": "material", "direction": "forward", "label": "", "evidence": {"quote": "Material moves forward from one stage to the next", "locator": "§Work order", "source": "source.md"}},
+    {"id": "flow2", "from": "stage_isolate", "to": "stage_treat", "kind": "material", "direction": "forward", "label": "", "evidence": {"quote": "Material moves forward from one stage to the next", "locator": "§Work order", "source": "source.md"}},
+    {"id": "flow3", "from": "stage_treat", "to": "stage_lyse", "kind": "material", "direction": "forward", "label": "", "evidence": {"quote": "Material moves forward from one stage to the next", "locator": "§Work order", "source": "source.md"}},
+    {"id": "flow4", "from": "stage_lyse", "to": "stage_analyze", "kind": "material", "direction": "forward", "label": "", "evidence": {"quote": "Material moves forward from one stage to the next", "locator": "§Work order", "source": "source.md"}}
+  ],
+  "steps": [
+    {"id": "S1", "number": 1, "entity_id": "stage_collect", "text": "Collect the primary tissue sample", "evidence": {"quote": "Sample collection: obtain the primary tissue sample.", "locator": "§Stage definitions, 1", "source": "source.md"}},
+    {"id": "S2", "number": 2, "entity_id": "stage_isolate", "text": "Isolate the target cell population", "evidence": {"quote": "Cell isolation: separate the target cell population from the sample.", "locator": "§Stage definitions, 2", "source": "source.md"}},
+    {"id": "S3", "number": 3, "entity_id": "stage_treat", "text": "Apply the stated treatment condition", "evidence": {"quote": "Treatment: apply the stated treatment condition to the isolated cells.", "locator": "§Stage definitions, 3", "source": "source.md"}},
+    {"id": "S4", "number": 4, "entity_id": "stage_lyse", "text": "Lyse cells and prepare libraries", "evidence": {"quote": "Lysis and sequencing: lyse the treated cells and prepare sequencing libraries.", "locator": "§Stage definitions, 4", "source": "source.md"}},
+    {"id": "S5", "number": 5, "entity_id": "stage_analyze", "text": "Analyze reads and report the comparison", "evidence": {"quote": "Data analysis: process the sequencing reads and report the comparison.", "locator": "§Stage definitions, 5", "source": "source.md"}}
+  ],
+  "legend": [
+    {"key": "material", "label": "forward material flow", "evidence": {"quote": "A solid arrow denotes forward material flow between consecutive stages.", "locator": "§Legend", "source": "source.md"}}
+  ],
+  "data_encoding": [],
+  "constraints": {"canvas_width_in": 8.0, "canvas_height_in": 6.0, "target_dpi": 300}
+}
